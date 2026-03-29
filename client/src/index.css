@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #4C6444;
+  --primary-light: #6B8F5E;
+  --primary-dark: #3A4E34;
+  --secondary: #8B7355;
+  --secondary-light: #A89279;
+  --accent: #A3B18A;
+  --accent-light: #DAD7CD;
+  --background: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-warm: #F5F0EB;
+  --text-main: #2C332A;
+  --text-alt: #6B705C;
+  --text-light: #9A9A8A;
+  --success: #6A994E;
+  --error: #BC4749;
+  --warning: #E9C46A;
+  --shadow-sm: 0 2px 8px rgba(76, 100, 68, 0.06);
+  --shadow-md: 0 4px 20px rgba(76, 100, 68, 0.1);
+  --shadow-lg: 0 12px 40px rgba(76, 100, 68, 0.15);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --font: 'Outfit', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--background);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---- Cards ---- */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(163, 177, 138, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.card:active { transform: translateY(0); }
+
+/* ---- Buttons ---- */
+.btn {
+  padding: 14px 24px;
+  border-radius: var(--radius-sm);
+  border: none;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: white;
+  box-shadow: 0 4px 14px rgba(76, 100, 68, 0.3);
+}
+.btn-primary:hover { box-shadow: 0 6px 20px rgba(76, 100, 68, 0.4); }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+  color: white;
+  box-shadow: 0 4px 14px rgba(139, 115, 85, 0.3);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--accent);
+}
+
+/* ---- Inputs ---- */
+.input-group { margin-bottom: 16px; }
+.input-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text-alt);
+  letter-spacing: 0.3px;
+}
+.input-field {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1.5px solid var(--accent-light);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-family: var(--font);
+  background: var(--surface-warm);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  color: var(--text-main);
+}
+.input-field:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(76, 100, 68, 0.1);
+}
+.input-field::placeholder { color: var(--text-light); }
+
+/* ---- Tags / Badges ---- */
+.route-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(76, 100, 68, 0.08);
+  color: var(--primary);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.stop-tag {
+  background: var(--surface-warm);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--text-alt);
+  font-weight: 500;
+  border: 1px solid rgba(163, 177, 138, 0.2);
+}
+
+/* ---- Animations ---- */
+.animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.animate-float { animation: float 3s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
